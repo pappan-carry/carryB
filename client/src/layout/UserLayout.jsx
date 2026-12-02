@@ -5,15 +5,13 @@ import Footer from "./Footer";
 
 const UserLayout = () => {
   return (
-    <>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <div className="grow">
-          <Outlet />
-        </div>
-        <Footer className="absolute bottom-0 w-full" />
-      </div>
-    </>
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="grow">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
   );
 };
 

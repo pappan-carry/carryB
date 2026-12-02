@@ -1,156 +1,200 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import Logo from "../assets/logo/CarryB-Logo.svg";
+import HamburgerMenu from "./HamburgerMenu";
+
+const MENU_ITEMS = [
+  { name: "Home", id: "home" },
+  { name: "Products", id: "Products" },
+  { name: "About", id: "About" },
+  { name: "Why Choose Us", id: "why-choose-us" },
+  { name: "Contact", id: "Contact" },
+];
+
+const HEADER_HEIGHT = "h-[56px] md:h-[44px] lg:h-[48px] xl:h-[60px]";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
   const lenis = useLenis();
 
-  const menuItems = [
-    { name: "Home", id: "home" },
-    { name: "Products", id: "Products" },
-    { name: "About", id: "About" },
-    { name: "Why Choose Us", id: "why-choose-us" },
-    { name: "Contact", id: "Contact" },
-  ];
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
 
-  const HEADER_HEIGHT = "h-[56px] md:h-[44px] lg:h-[48px] xl:h-[60px]";
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
+    const headerEl = headerRef.current;
+
     if (menuOpen) {
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+
+      lenis?.stop();
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
+
+      if (scrollbarWidth > 0) {
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+        if (headerEl) headerEl.style.paddingRight = `${scrollbarWidth}px`;
+      }
     } else {
+      lenis?.start();
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
+      document.body.style.paddingRight = "";
+      if (headerEl) headerEl.style.paddingRight = "";
     }
 
     return () => {
+      lenis?.start();
       document.body.style.overflow = "";
       document.documentElement.style.overflow = "";
+      document.body.style.paddingRight = "";
+      if (headerEl) headerEl.style.paddingRight = "";
     };
+  }, [menuOpen, lenis]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
+
+  const handleScrollToSection = (event, id) => {
+    if (menuOpen) setMenuOpen(false);
+
+    try {
+      if (id === "home") {
+        event.preventDefault();
+        if (window.scrollY <= 0) return;
+
+        requestAnimationFrame(() => {
+          lenis?.start();
+          if (lenis) {
+            lenis.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        return;
+      }
+
+      const target = document.getElementById(id);
+      if (target) {
+        event.preventDefault();
+        const headerOffset = -(headerRef.current?.offsetHeight || 60);
+
+        requestAnimationFrame(() => {
+          lenis?.start();
+          if (lenis) {
+            lenis.scrollTo(target, { offset: headerOffset });
+          } else {
+            const top =
+              target.getBoundingClientRect().top + window.scrollY + headerOffset;
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+        });
+      }
+    } catch {
+      // Fallback to default anchor navigation
+    }
+  };
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 w-full ${HEADER_HEIGHT} px-4 md:px-6 lg:px-8 flex items-center justify-between bg-[#F5F5F5] z-50`}
+      <div
+        ref={headerRef}
+        className={`fixed top-0 left-0 w-full ${HEADER_HEIGHT} z-50 transition-colors duration-300 ${
+          isScrolled && !menuOpen
+            ? "bg-[#F5F5F5]/70 backdrop-blur-md"
+            : "bg-[#F5F5F5]"
+        }`}
       >
-        <a
-          href="#home"
-          draggable={false}
-          onClick={(e) => {
-            e.preventDefault();
-            if (menuOpen) setMenuOpen(false);
-            if (window.scrollY <= 0) return;
-
-            if (lenis) {
-              lenis.scrollTo(0);
-            } else {
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-          }}
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-          onCopy={(e) => e.preventDefault()}
-          aria-label="CarryB Home"
-          className="relative inline-flex items-center cursor-pointer select-none rounded-lg [-webkit-touch-callout:none] [-webkit-user-drag:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1883D8]"
-        >
-          <img
-            src={Logo}
-            alt="CarryB Logo"
-            draggable={false}
-            className="pointer-events-none h-9 w-auto select-none object-contain [-webkit-touch-callout:none] [-webkit-user-drag:none] md:h-8 lg:h-10 xl:h-10"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 z-10 select-none"
-          />
-        </a>
-
-        {menuItems.map((item) => (
+        <header className="h-full w-full px-4 md:px-6 lg:px-8 flex items-center justify-between">
           <a
-            key={item.name}
-            href={`#${item.id}`}
-            className={`hidden md:block whitespace-nowrap md:text-[12px] lg:text-[13px] xl:text-[16px] cursor-pointer font-semibold text-[#090909] tracking-[-0.03em]
-            transition-opacity duration-300 ease-in-out
-            ${
-              menuOpen
-                ? "opacity-0 pointer-events-none"
-                : "opacity-100 delay-150"
-            }`}
+            href="#home"
+            draggable={false}
+            onClick={(e) => handleScrollToSection(e, "home")}
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            onCopy={(e) => e.preventDefault()}
+            aria-label="CarryB Home"
+            className="relative inline-flex items-center cursor-pointer select-none rounded-lg [-webkit-touch-callout:none] [-webkit-user-drag:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1883D8]"
           >
-            {item.name}
+            <img
+              src={Logo}
+              alt="CarryB Logo"
+              draggable={false}
+              className="pointer-events-none h-9 w-auto select-none object-contain [-webkit-touch-callout:none] [-webkit-user-drag:none] md:h-8 lg:h-10 xl:h-10"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 z-10 select-none"
+            />
           </a>
-        ))}
 
-        <button
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="ml-auto flex flex-col gap-1.5 p-1 md:ml-0"
-        >
-          <span
-            className={`block h-0.5 w-8 md:w-7 lg:w-8 bg-black transition-all duration-300 ${
-              menuOpen ? "translate-y-1 rotate-45" : ""
-            }`}
-          />
-          <span
-            className={`block h-0.5 w-8 md:w-7 lg:w-8 bg-black transition-all duration-300 ${
-              menuOpen ? "-translate-y-1 -rotate-45" : ""
-            }`}
-          />
-        </button>
-      </header>
+          {MENU_ITEMS.map((item) => (
+            <a
+              key={item.name}
+              href={`#${item.id}`}
+              onClick={(e) => handleScrollToSection(e, item.id)}
+              tabIndex={menuOpen ? -1 : 0}
+              className={`hidden md:block whitespace-nowrap md:text-[12px] lg:text-[13px] xl:text-[16px] cursor-pointer font-semibold text-[#090909] tracking-[-0.03em]
+              transition-opacity duration-300 ease-in-out
+              ${
+                menuOpen
+                  ? "opacity-0 pointer-events-none"
+                  : "opacity-100 delay-150"
+              }`}
+            >
+              {item.name}
+            </a>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="hamburger-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="ml-auto flex flex-col gap-1.5 p-1 md:ml-0 cursor-pointer"
+          >
+            <span
+              className={`block h-0.5 w-8 md:w-7 lg:w-8 bg-black transition-all duration-300 ${
+                menuOpen ? "translate-y-1 rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-0.5 w-8 md:w-7 lg:w-8 bg-black transition-all duration-300 ${
+                menuOpen ? "-translate-y-1 -rotate-45" : ""
+              }`}
+            />
+          </button>
+        </header>
+      </div>
 
       <div className={HEADER_HEIGHT} />
 
-      <div
-        className={`fixed left-0 right-0 top-[56px] md:top-[44px] lg:top-[48px] xl:top-[60px] z-40 bg-[#F5F5F5] transition-all duration-500 ease-in-out ${
-          menuOpen
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="flex min-h-[75vh] flex-col justify-between">
-          <div className="flex flex-1 flex-col items-center justify-center gap-2">
-            {menuItems.map((item) => (
-              <a
-                key={item.name}
-                href={`#${item.id}`}
-                onClick={() => setMenuOpen(false)}
-                className="relative overflow-hidden cursor-pointer group px-2 block"
-              >
-                <p className="text-[40px] sm:text-[50px] md:text-[38px] lg:text-[44px] xl:text-[50px] font-bold leading-[1.1] tracking-[-0.03em] text-[#090909] transition-transform duration-200 group-hover:-translate-y-full">
-                  {item.name}
-                </p>
-
-                <p className="absolute left-0 top-0 text-[40px] sm:text-[50px] md:text-[38px] lg:text-[44px] xl:text-[50px] font-bold leading-[1.1] tracking-[-0.03em] text-[#090909] translate-y-full transition-transform duration-200 group-hover:translate-y-0 px-2">
-                  {item.name}
-                </p>
-              </a>
-            ))}
-          </div>
-
-          <div className="px-4 md:px-8 pb-6 text-sm text-[#090909]">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="flex flex-col gap-1">
-                <p>(312) 555-2468</p>
-                <p className="font-semibold underline underline-offset-4 cursor-pointer">
-                  hello@thecyntax.com
-                </p>
-              </div>
-
-              <div className="flex gap-6 text-xs md:text-sm">
-                <p className="cursor-pointer">Privacy Policy</p>
-                <p className="cursor-pointer">Terms of Service</p>
-              </div>
-
-              <div className="text-xs md:text-sm">
-                © {new Date().getFullYear()} The Cyntax
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HamburgerMenu
+        menuOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onNavigate={handleScrollToSection}
+        menuItems={MENU_ITEMS}
+      />
     </>
   );
 };
