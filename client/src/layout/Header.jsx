@@ -62,7 +62,10 @@ const Header = () => {
             draggable={false}
             className="pointer-events-none h-9 w-auto select-none object-contain [-webkit-touch-callout:none] [-webkit-user-drag:none] md:h-8 lg:h-10 xl:h-10"
           />
-          <span aria-hidden="true" className="absolute inset-0 z-10 select-none" />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 z-10 select-none"
+          />
         </a>
 
         {menuItems.map((item) => (

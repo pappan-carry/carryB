@@ -224,10 +224,7 @@ const Footer = () => {
         </div>
 
         {/* Crisp Theme Divider */}
-        <div
-          aria-hidden="true"
-          className="h-px w-full bg-[#1883D8]/15"
-        />
+        <div aria-hidden="true" className="h-px w-full bg-[#1883D8]/15" />
 
         {/* Middle Stage: Navigation Columns (Left) + Social & Contact (Right) */}
         <motion.div
@@ -370,7 +367,10 @@ const Footer = () => {
               draggable={false}
               className="pointer-events-none mx-auto max-h-[110px] w-full select-none object-contain [-webkit-touch-callout:none] [-webkit-user-drag:none] sm:max-h-[165px] md:max-h-[210px] lg:max-h-[250px]"
             />
-            <span aria-hidden="true" className="absolute inset-0 z-10 select-none" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 z-10 select-none"
+            />
           </div>
         </motion.div>
 
