@@ -1,163 +1,3 @@
-// import React from "react";
-// import {
-//   Leaf,
-//   Gem,
-//   SlidersHorizontal,
-//   Feather,
-//   Store,
-//   Sparkles,
-// } from "lucide-react";
-
-// // Card spans form a tidy grid:
-// //  sm (2 cols): wide, 1, 1, wide, 1, 1
-// //  lg (3 cols): [wide 1] [1 wide] [1 wide]
-// const features = [
-//   {
-//     title: "Eco-friendly & sustainable",
-//     description: "Better choices for a greener tomorrow.",
-//     icon: Leaf,
-//     span: "sm:col-span-2 lg:col-span-2",
-//     variant: "dark",
-//   },
-//   {
-//     title: "Premium quality",
-//     description: "Crafted with attention to every detail.",
-//     icon: Gem,
-//     span: "",
-//     variant: "light",
-//   },
-//   {
-//     title: "Fully customizable",
-//     description: "Packaging that reflects your identity.",
-//     icon: SlidersHorizontal,
-//     span: "",
-//     variant: "light",
-//   },
-//   {
-//     title: "Lightweight & durable",
-//     description: "Made for everyday strength and ease.",
-//     icon: Feather,
-//     span: "sm:col-span-2 lg:col-span-2",
-//     variant: "tint",
-//   },
-//   {
-//     title: "Perfect for your brand",
-//     description: "Make every package memorable.",
-//     icon: Store,
-//     span: "",
-//     variant: "light",
-//   },
-//   {
-//     title: "Made to make an impact",
-//     description: "Thoughtful packaging with purpose.",
-//     icon: Sparkles,
-//     span: "sm:col-span-1 lg:col-span-2",
-//     variant: "light",
-//   },
-// ];
-
-// const styles = {
-//   dark: {
-//     card: "bg-[#0A2540] border-[#0A2540] text-white",
-//     icon: "bg-white/10 text-white",
-//     title: "text-white",
-//     desc: "text-slate-300",
-//   },
-//   tint: {
-//     card: "bg-[#DCEBFA] border-[#DCEBFA]",
-//     icon: "bg-white text-[#1883D8]",
-//     title: "text-[#0B2239]",
-//     desc: "text-slate-600",
-//   },
-//   light: {
-//     card: "bg-white border-[#DCEBFA] hover:border-[#1883D8]",
-//     icon: "bg-[#DCEBFA] text-[#1883D8] group-hover:bg-[#1883D8] group-hover:text-white",
-//     title: "text-[#0B2239]",
-//     desc: "text-slate-500",
-//   },
-// };
-
-// const SectionThree = () => {
-//   return (
-//     <section className="w-full border-y border-[#DCEBFA] bg-[#F4F8FC]">
-//       <div className="mx-auto max-w-[1440px] px-3 py-14 sm:px-4 md:py-16 lg:px-6 lg:py-20">
-//         {/* Header */}
-//         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-12">
-//           <div>
-//             <p className="mb-2 text-sm font-semibold text-[#1883D8]">
-//               The CarryB difference
-//             </p>
-//             <h2 className="text-3xl font-extrabold tracking-tight text-[#0B2239] sm:text-4xl">
-//               More than just packaging.
-//             </h2>
-//           </div>
-
-//           <p className="max-w-sm text-sm leading-relaxed text-slate-600 sm:text-base">
-//             Every detail is designed to bring quality, functionality and
-//             sustainability together.
-//           </p>
-//         </div>
-
-//         {/* Grid */}
-//         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-//           {features.map(({ title, description, icon: Icon, span, variant }) => {
-//             const s = styles[variant];
-//             const isDark = variant === "dark";
-
-//             return (
-//               <div
-//                 key={title}
-//                 className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border p-5 transition-all duration-300 hover:shadow-lg hover:shadow-[#0A2540]/10 sm:p-6 ${s.card} ${span} ${
-//                   isDark ? "lg:gap-6 lg:p-8" : ""
-//                 }`}
-//               >
-//                 {isDark && (
-//                   <div
-//                     aria-hidden="true"
-//                     className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#1883D8]/30 blur-2xl"
-//                   />
-//                 )}
-
-//                 <div
-//                   className={`relative flex shrink-0 items-center justify-center rounded-xl transition-colors ${s.icon} ${
-//                     isDark ? "h-12 w-12 lg:h-16 lg:w-16" : "h-12 w-12"
-//                   }`}
-//                 >
-//                   <Icon
-//                     className={isDark ? "h-6 w-6 lg:h-8 lg:w-8" : "h-6 w-6"}
-//                     aria-hidden="true"
-//                   />
-//                 </div>
-
-//                 <div className="relative">
-//                   <h3
-//                     className={`mb-1 font-bold ${s.title} ${
-//                       isDark ? "text-lg lg:text-2xl" : "text-base sm:text-lg"
-//                     }`}
-//                   >
-//                     {title}
-//                   </h3>
-//                   <p
-//                     className={`leading-relaxed ${s.desc} ${
-//                       isDark ? "text-sm lg:text-base" : "text-sm"
-//                     }`}
-//                   >
-//                     {description}
-//                   </p>
-//                 </div>
-//               </div>
-//             );
-//           })}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default SectionThree;
-
-
-
 import React from "react";
 import { motion } from "motion/react";
 import {
@@ -239,10 +79,8 @@ const SectionThree = () => {
   return (
     <section className="w-full border-y border-[#DCEBFA] bg-[#F4F8FC]">
       <div className="mx-auto max-w-[1440px] px-3 py-14 sm:px-4 md:py-16 lg:px-6 lg:py-20">
-
         {/* Header */}
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between lg:mb-12">
-
           <motion.div
             initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -268,7 +106,6 @@ const SectionThree = () => {
             Every detail is designed to bring quality, functionality and
             sustainability together.
           </motion.p>
-
         </div>
 
         {/* Grid */}
@@ -412,12 +249,10 @@ const SectionThree = () => {
                     {description}
                   </p>
                 </div>
-
               </motion.div>
             );
           })}
         </motion.div>
-
       </div>
     </section>
   );

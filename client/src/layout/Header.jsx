@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { useLenis } from "lenis/react";
 import Logo from "../assets/logo/CarryB-Logo.svg";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const lenis = useLenis();
 
   const menuItems = [
     { name: "Home", id: "home" },
@@ -34,11 +36,37 @@ const Header = () => {
       <header
         className={`fixed top-0 left-0 w-full ${HEADER_HEIGHT} px-4 md:px-6 lg:px-8 flex items-center justify-between bg-[#F5F5F5] z-50`}
       >
-        <img
-          src={Logo}
-          alt="The Cyntax Logo"
-          className="h-9 md:h-8 lg:h-10 xl:h-10"
-        />
+        <a
+          href="#home"
+          draggable={false}
+          onClick={(e) => {
+            e.preventDefault();
+            if (menuOpen) setMenuOpen(false);
+            if (window.scrollY <= 0) return;
+
+            if (lenis) {
+              lenis.scrollTo(0);
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          onCopy={(e) => e.preventDefault()}
+          aria-label="CarryB Home"
+          className="relative inline-flex items-center cursor-pointer select-none rounded-lg [-webkit-touch-callout:none] [-webkit-user-drag:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1883D8]"
+        >
+          <img
+            src={Logo}
+            alt="CarryB Logo"
+            draggable={false}
+            className="pointer-events-none h-9 w-auto select-none object-contain [-webkit-touch-callout:none] [-webkit-user-drag:none] md:h-8 lg:h-10 xl:h-10"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 z-10 select-none"
+          />
+        </a>
 
         {menuItems.map((item) => (
           <a
