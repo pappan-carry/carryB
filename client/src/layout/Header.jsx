@@ -9,7 +9,7 @@ const MENU_ITEMS = [
   { name: "Products", id: "Products" },
   { name: "About", id: "About", path: "/about" },
   { name: "Why Choose Us", id: "why-choose-us" },
-  { name: "Contact", id: "Contact" },
+  { name: "Contact", id: "Contact", path: "/contact" },
 ];
 
 const HEADER_HEIGHT = "h-[56px] md:h-[44px] lg:h-[48px] xl:h-[60px]";
