@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useLenis } from "lenis/react";
 import Logo from "../assets/logo/CarryB-Logo.svg";
 import HamburgerMenu from "./HamburgerMenu";
 
 const MENU_ITEMS = [
-  { name: "Home", id: "home" },
+  { name: "Home", id: "home", path: "/" },
   { name: "Products", id: "Products" },
-  { name: "About", id: "About" },
+  { name: "About", id: "About", path: "/about" },
   { name: "Why Choose Us", id: "why-choose-us" },
   { name: "Contact", id: "Contact" },
 ];
@@ -18,6 +19,8 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef(null);
   const lenis = useLenis();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,12 +77,16 @@ const Header = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
-  const handleScrollToSection = (event, id) => {
+  const handleScrollToSection = (event, id, path) => {
     if (menuOpen) setMenuOpen(false);
 
     try {
-      if (id === "home") {
+      if (path) {
         event.preventDefault();
+        if (pathname !== path) {
+          navigate(path);
+          return;
+        }
         if (window.scrollY <= 0) return;
 
         requestAnimationFrame(() => {
@@ -90,6 +97,12 @@ const Header = () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
         });
+        return;
+      }
+
+      if (pathname !== "/") {
+        event.preventDefault();
+        navigate(`/#${id}`);
         return;
       }
 
@@ -126,9 +139,9 @@ const Header = () => {
       >
         <header className="h-full w-full px-4 md:px-6 lg:px-8 flex items-center justify-between">
           <a
-            href="#home"
+            href="/"
             draggable={false}
-            onClick={(e) => handleScrollToSection(e, "home")}
+            onClick={(e) => handleScrollToSection(e, "home", "/")}
             onContextMenu={(e) => e.preventDefault()}
             onDragStart={(e) => e.preventDefault()}
             onCopy={(e) => e.preventDefault()}
@@ -150,8 +163,8 @@ const Header = () => {
           {MENU_ITEMS.map((item) => (
             <a
               key={item.name}
-              href={`#${item.id}`}
-              onClick={(e) => handleScrollToSection(e, item.id)}
+              href={item.path || `#${item.id}`}
+              onClick={(e) => handleScrollToSection(e, item.id, item.path)}
               tabIndex={menuOpen ? -1 : 0}
               className={`hidden md:block whitespace-nowrap md:text-[12px] lg:text-[13px] xl:text-[16px] cursor-pointer font-semibold text-[#090909] tracking-[-0.03em]
               transition-opacity duration-300 ease-in-out

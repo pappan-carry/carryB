@@ -4,9 +4,9 @@ import { ArrowUpRight } from "lucide-react";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const HamburgerMenu = ({ menuOpen, onClose, onNavigate, menuItems }) => {
-  const handleLinkClick = (event, id) => {
+  const handleLinkClick = (event, id, path) => {
     if (onNavigate) {
-      onNavigate(event, id);
+      onNavigate(event, id, path);
       return;
     }
     onClose();
@@ -48,8 +48,8 @@ const HamburgerMenu = ({ menuOpen, onClose, onNavigate, menuItems }) => {
               {menuItems.map((item) => (
                 <a
                   key={item.id || item.name}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleLinkClick(e, item.id)}
+                  href={item.path || `#${item.id}`}
+                  onClick={(e) => handleLinkClick(e, item.id, item.path)}
                   tabIndex={menuOpen ? 0 : -1}
                   className="group flex items-center justify-between border-b border-[#052A5C]/10 py-4 transition-colors duration-300 first:border-t sm:py-5 md:py-6"
                 >

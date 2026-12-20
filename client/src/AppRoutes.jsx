@@ -2,12 +2,14 @@ import React from "react";
 import { Route, Routes } from "react-router-dom";
 import Home from "./features/home/Home";
 import UserLayout from "./layout/UserLayout";
+import About from "./features/about/About";
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<UserLayout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
       </Route>
     </Routes>
   );
