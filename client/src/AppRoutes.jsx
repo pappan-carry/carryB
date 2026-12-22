@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./features/home/Home";
 import UserLayout from "./layout/UserLayout";
 import About from "./features/about/About";
-import Contact from "./features/contact/components/Contact";
+import Contact from "./features/contact/Contact";
 
 const AppRoutes = () => {
   return (
