@@ -4,6 +4,7 @@ import Home from "./features/home/Home";
 import UserLayout from "./layout/UserLayout";
 import About from "./features/about/About";
 import Contact from "./features/contact/Contact";
+import WhyChooseUsSection from "./features/why-choose-us/WhyChooseUs";
 
 const AppRoutes = () => {
   return (
@@ -12,6 +13,7 @@ const AppRoutes = () => {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="why-choose-us" element={<WhyChooseUsSection />} />
       </Route>
     </Routes>
   );

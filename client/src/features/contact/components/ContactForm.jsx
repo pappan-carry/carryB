@@ -12,10 +12,13 @@ import {
   Phone,
   Send,
 } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  submitContactInquiry,
+} from "../services/ContactService";
 
 const easeOutExpo = [0.22, 1, 0.36, 1];
 
-const CONTACT_EMAIL = "info@carryb.in";
 const CONTACT_PHONES = [
   { display: "+91 73566 02952", href: "tel:+917356602952" },
   { display: "+91 73566 02954", href: "tel:+917356602954" },
@@ -243,9 +246,14 @@ const ContactForm = ({ onSubmitInquiry }) => {
   const copyTimerRef = useRef(null);
   const activeToastIdRef = useRef(null);
   const dismissTimersRef = useRef([]);
+  const submitControllerRef = useRef(null);
+  const isMountedRef = useRef(true);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
+      submitControllerRef.current?.abort();
       if (copyTimerRef.current) {
         clearTimeout(copyTimerRef.current);
       }
@@ -397,12 +405,19 @@ const ContactForm = ({ onSubmitInquiry }) => {
       submittedAt: new Date().toISOString(),
     };
 
+    submitControllerRef.current?.abort();
+    const controller = new AbortController();
+    submitControllerRef.current = controller;
+
     try {
-      if (typeof onSubmitInquiry === "function") {
-        await onSubmitInquiry(payload);
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 600));
-      }
+      const submitFn =
+        typeof onSubmitInquiry === "function"
+          ? onSubmitInquiry
+          : submitContactInquiry;
+
+      await submitFn(payload, { signal: controller.signal });
+
+      if (!isMountedRef.current) return;
 
       setStatus("success");
       toast.success("Message sent successfully!", {
@@ -410,6 +425,12 @@ const ContactForm = ({ onSubmitInquiry }) => {
         description: `We'll reply to ${payload.email} shortly.`,
       });
     } catch (err) {
+      if (err?.name === "AbortError" && !isMountedRef.current) {
+        toast.dismiss(toastId);
+        return;
+      }
+      if (!isMountedRef.current) return;
+
       const message =
         err?.message ||
         `We couldn't send your message right now. Please email us directly at ${CONTACT_EMAIL}.`;
@@ -419,6 +440,10 @@ const ContactForm = ({ onSubmitInquiry }) => {
         id: toastId,
         description: message,
       });
+    } finally {
+      if (submitControllerRef.current === controller) {
+        submitControllerRef.current = null;
+      }
     }
   };
 
