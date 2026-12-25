@@ -106,7 +106,7 @@ const SectionOne = () => {
         >
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-[#1883D8]" aria-hidden="true" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1883D8]">
+            <span className="text-xs font-bold upperca  se tracking-[0.2em] text-[#1883D8]">
               About CarryB
             </span>
           </div>

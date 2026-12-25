@@ -89,15 +89,15 @@ const Toaster = ({ style, ...props }) => {
         unstyled: true,
         classNames: {
           toast:
-            "group flex w-full items-start gap-2.5 rounded-2xl border border-[#DCEBFA] bg-white/95 py-2.5 pl-3 pr-9 text-[#0B2239] shadow-xl shadow-[#0A2540]/10 backdrop-blur-md sm:gap-3 sm:py-3.5 sm:pl-4 sm:pr-10",
+            "group flex w-full items-start gap-2.5 rounded-2xl border border-[#DCEBFA] bg-white/95 py-2.5 pl-3 pr-9 text-[#0B2239] shadow-xl shadow-[#0A2540]/10 backdrop-blur-md data-[type=loading]:items-center sm:gap-3 sm:py-3.5 sm:pl-4 sm:pr-10",
           content: "min-w-0 flex-1 break-words",
           title:
             "text-[13px] font-bold leading-tight text-[#0B2239] sm:text-sm sm:leading-snug",
           description:
             "mt-0.5 text-[11.5px] leading-snug text-[#475569] sm:text-xs sm:leading-relaxed",
-          icon: "mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#DCEBFA]/70 text-[#1883D8] group-data-[type=error]:bg-rose-100 group-data-[type=warning]:bg-amber-100 sm:h-8 sm:w-8 sm:rounded-xl",
+          icon: "relative mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#DCEBFA]/70 text-[#1883D8] group-data-[type=error]:bg-rose-100 group-data-[type=loading]:mt-0 group-data-[type=loading]:bg-[#1883D8]/12 group-data-[type=warning]:bg-amber-100 sm:h-8 sm:w-8 sm:rounded-xl [&_.sonner-loader]:!static [&_.sonner-loader]:!transform-none [&_.sonner-loading-wrapper]:!static [&_.sonner-loading-wrapper]:!inset-auto [&_.sonner-loading-wrapper]:!transform-none",
           closeButton:
-            "absolute right-2 top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#DCEBFA] bg-white/90 text-[#475569] shadow-xs transition-colors hover:border-[#1883D8] hover:text-[#1883D8] sm:right-3 sm:top-3",
+            "absolute right-2 top-2 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[#DCEBFA] bg-white/90 text-[#475569] shadow-xs transition-colors hover:border-[#1883D8] hover:text-[#1883D8] group-data-[type=loading]:top-1/2 group-data-[type=loading]:-translate-y-1/2 sm:right-3 sm:top-3",
           actionButton:
             "mt-2 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#0A2540] px-3 py-1 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#1883D8] sm:px-3.5 sm:py-1.5 sm:text-xs",
           cancelButton:
@@ -106,7 +106,7 @@ const Toaster = ({ style, ...props }) => {
           error: "!border-rose-200 !bg-rose-50/95",
           warning: "!border-[#FACC15]/60 !bg-amber-50/95",
           info: "!border-[#DCEBFA] !bg-white/95",
-          loading: "!border-[#DCEBFA] !bg-[#F7FAFD]/95",
+          loading: "!border-[#1883D8]/30 !bg-[#F4F8FC]/95",
         },
       }}
       icons={{
