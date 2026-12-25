@@ -6,7 +6,7 @@ import HamburgerMenu from "./HamburgerMenu";
 
 const MENU_ITEMS = [
   { name: "Home", id: "home", path: "/" },
-  { name: "Products", id: "Products" },
+  { name: "Products", id: "Products", path: "/our-products" },
   { name: "About", id: "About", path: "/about" },
   { name: "Why Choose Us", id: "why-choose-us", path: "/why-choose-us" },
   { name: "Contact", id: "Contact", path: "/contact" },
