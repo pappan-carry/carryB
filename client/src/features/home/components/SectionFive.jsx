@@ -1,6 +1,6 @@
 // import React from "react";
 // import { motion } from "motion/react";
-// import { ArrowRight, Eye, Target } from "lucide-react";
+// import { ArrowRight, Eye, Sparkles, Target } from "lucide-react";
 // import BgImg from "../../../assets/images/section-five/931f2d_fb788f96c7e24e8297531cb53b48e9d5~mv2.avif";
 
 // const pillars = [
@@ -117,8 +117,9 @@
 
 
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight, Eye, Target } from "lucide-react";
+import { ArrowRight, Eye, Sparkles, Target } from "lucide-react";
 import BgImg from "../../../assets/images/section-five/931f2d_fb788f96c7e24e8297531cb53b48e9d5~mv2.avif";
 
 const pillars = [
@@ -141,6 +142,8 @@ const pillars = [
 const easeOutExpo = [0.22, 1, 0.36, 1];
 
 const SectionFive = () => {
+  const navigate = useNavigate();
+
   return (
     <section
       id="About"
@@ -186,11 +189,8 @@ const SectionFive = () => {
             transition={{ duration: 0.8, delay: 0.08, ease: easeOutExpo }}
             className="lg:col-span-6 lg:pl-4"
           >
-            <div className="mb-4 flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-[2px] w-10 rounded-full bg-[#1883D8]"
-              />
+            <div className="mb-4 flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#1883D8]" aria-hidden="true" />
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#1883D8] sm:text-sm">
                 About CarryB
               </p>
@@ -211,18 +211,19 @@ const SectionFive = () => {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6">
-              <motion.a
-                href="#Contact"
+              <motion.button
+                type="button"
+                onClick={() => navigate("/about")}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#0B2239] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0B2239]/15 transition-colors duration-300 hover:bg-[#1883D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1883D8] focus-visible:ring-offset-2 sm:text-base"
+                className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#0B2239] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0B2239]/15 transition-colors duration-300 hover:bg-[#1883D8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1883D8] focus-visible:ring-offset-2 sm:text-base"
               >
                 <span>Know More</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   aria-hidden="true"
                 />
-              </motion.a>
+              </motion.button>
 
               <div className="flex items-center gap-2.5 text-sm font-semibold text-[#0B2239]/80">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#1883D8]" />

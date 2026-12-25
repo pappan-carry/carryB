@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Leaf, Recycle, Shirt, Palette, ArrowRight, Play } from "lucide-react";
 
@@ -11,6 +12,7 @@ const features = [
 ];
 
 const SectionTwo = () => {
+  const navigate = useNavigate();
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined"
       ? window.matchMedia("(min-width: 1024px)").matches
@@ -117,9 +119,11 @@ const SectionTwo = () => {
               className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start"
             >
               <motion.button
+                type="button"
+                onClick={() => navigate("/our-products")}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0A2540] px-7 py-4 font-semibold text-white shadow-lg shadow-[#0A2540]/20 transition-colors duration-300 hover:bg-[#1883D8] hover:shadow-[#1883D8]/30 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
+                className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0A2540] px-7 py-4 font-semibold text-white shadow-lg shadow-[#0A2540]/20 transition-colors duration-300 hover:bg-[#1883D8] hover:shadow-[#1883D8]/30 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
               >
                 Explore catalog
                 <ArrowRight
@@ -129,9 +133,11 @@ const SectionTwo = () => {
               </motion.button>
 
               <motion.button
+                type="button"
+                onClick={() => navigate("/why-choose-us")}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center justify-center gap-3 rounded-full border border-[#0A2540]/20 bg-white/70 px-6 py-4 font-semibold text-[#0A2540] backdrop-blur transition-all duration-300 hover:border-[#1883D8] hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
+                className="group inline-flex cursor-pointer items-center justify-center gap-3 rounded-full border border-[#0A2540]/20 bg-white/70 px-6 py-4 font-semibold text-[#0A2540] backdrop-blur transition-all duration-300 hover:border-[#1883D8] hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
               >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DCEBFA] text-[#1883D8] transition-colors group-hover:bg-[#1883D8] group-hover:text-white">
                   <Play
