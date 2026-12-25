@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight, MoveHorizontal } from "lucide-react";
 import CircularGallery from "../../../components/CircularGallery";
@@ -33,17 +34,7 @@ const products = [
 const easeOutExpo = [0.22, 1, 0.36, 1];
 
 const Products = () => {
-  const handleSmoothScroll = (event, id) => {
-    try {
-      const target = document.getElementById(id);
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    } catch {
-      // Fallback to default anchor navigation
-    }
-  };
+  const navigate = useNavigate();
 
   return (
     <section
@@ -177,19 +168,19 @@ const Products = () => {
             <span>Drag or scroll to browse · Click any item for details</span>
           </div>
 
-          <motion.a
-            href="#Contact"
-            onClick={(e) => handleSmoothScroll(e, "Contact")}
+          <motion.button
+            type="button"
+            onClick={() => navigate("/our-products")}
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="group inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A2540] shadow-lg shadow-black/15 transition-colors duration-300 hover:bg-[#1883D8] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
+            className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A2540] shadow-lg shadow-black/15 transition-colors duration-300 hover:bg-[#1883D8] hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/40"
           >
-            <span>Request Custom Packaging</span>
+            <span>Explore</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
               aria-hidden="true"
             />
-          </motion.a>
+          </motion.button>
         </motion.div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Logo from "../assets/logo/CarryB-Logo.svg";
@@ -80,6 +81,7 @@ const socialLinks = [
 const easeOutExpo = [0.22, 1, 0.36, 1];
 
 const Footer = () => {
+  const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
 
   /**
@@ -207,19 +209,19 @@ const Footer = () => {
             transition={{ duration: 0.75, delay: 0.1, ease: easeOutExpo }}
             className="shrink-0"
           >
-            <motion.a
-              href="#Contact"
-              onClick={(e) => handleSmoothScroll(e, "Contact")}
+            <motion.button
+              type="button"
+              onClick={() => navigate("/contact")}
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#0A2540] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0A2540]/15 transition-colors duration-300 hover:bg-[#1883D8] hover:shadow-[#1883D8]/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/35 sm:text-base"
+              className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#0A2540] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0A2540]/15 transition-colors duration-300 hover:bg-[#1883D8] hover:shadow-[#1883D8]/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1883D8]/35 sm:text-base"
             >
               <span>Get in Touch</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
               />
-            </motion.a>
+            </motion.button>
           </motion.div>
         </div>
 
