@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "motion/react";
-import DroneShot from "../../../assets/images/drone-shot.jpeg";
+import DroneShot from "../../../assets/images/drone-shot.webp";
 
 const easeOutExpo = [0.22, 1, 0.36, 1];
 
