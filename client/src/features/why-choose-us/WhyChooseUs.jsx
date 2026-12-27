@@ -51,8 +51,8 @@ const WhyChooseUsSection = ({
         }
       />
       <ManufacturingFacility facilityImageSrc={facilityImageSrc} />
-      <WhyChooseAccordion />
       <Gallery galleryItems={galleryItems} galleryContent={galleryContent} />
+      <WhyChooseAccordion />
     </section>
   );
 };
