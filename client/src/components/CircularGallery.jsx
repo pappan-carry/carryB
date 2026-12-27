@@ -253,6 +253,7 @@ const CircularGallery = ({
   autoScroll = 0,
   openOnClick = true,
   intro = true,
+  scrollWithPage = false,
   onItemClick,
   onActiveChange,
   dpr,
@@ -289,6 +290,7 @@ const CircularGallery = ({
     autoScroll,
     openOnClick,
     intro,
+    scrollWithPage,
     onItemClick,
     onActiveChange,
     dpr,
@@ -1024,6 +1026,11 @@ const CircularGallery = ({
     };
 
     const onWheel = (event) => {
+      const s = settingsRef.current;
+      // When synced to page scroll, let vertical wheel scroll the page naturally
+      if (s.scrollWithPage && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
+        return;
+      }
       const unit =
         event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? view.height : 1;
       const delta =
@@ -1032,10 +1039,36 @@ const CircularGallery = ({
           : event.deltaY;
       if (!delta) return;
       event.preventDefault();
-      state.target += delta * unit * (settingsRef.current.scrollSpeed / 2);
+      state.target += delta * unit * (s.scrollSpeed / 2);
       state.lastInput = performance.now();
       clearTimeout(snapTimer);
       snapTimer = setTimeout(snapNow, 140);
+      wake();
+    };
+
+    let lastWindowScrollY = window.scrollY;
+    const onPageScroll = () => {
+      const currentScrollY = window.scrollY;
+      const deltaY = currentScrollY - lastWindowScrollY;
+      lastWindowScrollY = currentScrollY;
+      const s = settingsRef.current;
+      if (
+        !s.scrollWithPage ||
+        !deltaY ||
+        !visible ||
+        state.drag ||
+        state.openTarget > 0
+      ) {
+        return;
+      }
+      const factor =
+        typeof s.scrollWithPage === "number" ? s.scrollWithPage : 0.45;
+      // Scrolling down (+deltaY) increases target -> shifts cards left
+      // Scrolling up (-deltaY) decreases target -> shifts cards right
+      state.target += deltaY * factor * (s.scrollSpeed / 2);
+      state.lastInput = performance.now();
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(snapNow, 160);
       wake();
     };
 
@@ -1109,6 +1142,7 @@ const CircularGallery = ({
     container.addEventListener("pointercancel", onPointerCancel);
     container.addEventListener("pointerleave", onPointerLeave);
     container.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onPageScroll, { passive: true });
     container.addEventListener("keydown", onKeyDown);
     container.addEventListener("focusin", onFocusIn);
     container.addEventListener("focusout", onFocusOut);
@@ -1147,6 +1181,7 @@ const CircularGallery = ({
       container.removeEventListener("pointercancel", onPointerCancel);
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onPageScroll);
       container.removeEventListener("keydown", onKeyDown);
       container.removeEventListener("focusin", onFocusIn);
       container.removeEventListener("focusout", onFocusOut);

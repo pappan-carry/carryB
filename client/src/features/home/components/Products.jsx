@@ -541,6 +541,7 @@ const Products = () => {
               showTitles={true}
               snap={true}
               autoScroll={0}
+              scrollWithPage={0.45}
               openOnClick={true}
             />
           ) : (
