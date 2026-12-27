@@ -91,8 +91,10 @@ const HamburgerMenu = ({ menuOpen, onClose, onNavigate, menuItems }) => {
 
               <div className="flex gap-6 text-xs font-medium text-[#475569] md:text-sm">
                 <a
-                  href="#privacy-policy"
-                  onClick={onClose}
+                  href="/privacy-policy"
+                  onClick={(e) =>
+                    handleLinkClick(e, "privacy-policy", "/privacy-policy")
+                  }
                   tabIndex={menuOpen ? 0 : -1}
                   className="transition-colors duration-200 hover:text-[#207BC7]"
                 >
@@ -100,8 +102,10 @@ const HamburgerMenu = ({ menuOpen, onClose, onNavigate, menuItems }) => {
                 </a>
 
                 <a
-                  href="#terms"
-                  onClick={onClose}
+                  href="/terms-of-service"
+                  onClick={(e) =>
+                    handleLinkClick(e, "terms-of-service", "/terms-of-service")
+                  }
                   tabIndex={menuOpen ? 0 : -1}
                   className="transition-colors duration-200 hover:text-[#207BC7]"
                 >
