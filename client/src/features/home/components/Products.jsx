@@ -186,6 +186,14 @@ const productModules = import.meta.glob(
 );
 
 const RAW_PRODUCTS = Object.entries(productModules)
+  .filter(([path]) => {
+    const fileName =
+      path
+        .split("/")
+        .pop()
+        ?.replace(/\.[^.]+$/, "") ?? "";
+    return !/\d/.test(fileName);
+  })
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, image], index) => ({
     image,
@@ -377,6 +385,18 @@ const normalizeProductImage = async (src) => {
 const Products = () => {
   const navigate = useNavigate();
   const [normalizedProducts, setNormalizedProducts] = useState(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 639px)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+    const handleChange = (event) => setIsMobile(event.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   // Normalize all product textures once so CircularGallery mounts with uniform studio cards
   useEffect(() => {
@@ -513,9 +533,9 @@ const Products = () => {
               scrollEase={0.05}
               itemSize={1}
               itemAspect={1}
-              gap={0.3}
+              gap={isMobile ? 0.18 : 0.3}
               wave={1}
-              fadeEdges={0.12}
+              fadeEdges={isMobile ? 0.06 : 0.12}
               shadow={0.2}
               grayscale={false}
               showTitles={true}

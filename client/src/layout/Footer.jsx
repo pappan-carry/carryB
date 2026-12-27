@@ -1,18 +1,18 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Logo from "../assets/logo/CarryB-Logo.svg";
 
 /**
- * Primary navigation links matching the website's section IDs.
+ * Primary navigation links matching the website's routes.
  */
 const menuItems = [
-  { name: "Home", id: "home" },
-  { name: "Products", id: "Products" },
-  { name: "About", id: "About" },
-  { name: "Why Choose Us", id: "why-choose-us" },
-  { name: "Contact", id: "Contact" },
+  { name: "Home", path: "/" },
+  { name: "Products", path: "/our-products" },
+  { name: "About", path: "/about" },
+  { name: "Why Choose Us", path: "/why-choose-us" },
+  { name: "Contact", path: "/contact" },
 ];
 
 /**
@@ -25,13 +25,9 @@ const solutionLinks = [
   { name: "Plastic-Free Solutions", href: "#Products" },
 ];
 
-/**
- * Legal / policy links. Update hrefs when dedicated routes are added.
- */
 const legalLinks = [
-  { name: "Privacy Policy", href: "#privacy-policy" },
-  { name: "Terms of Service", href: "#terms" },
-  { name: "Sustainability Pledge", href: "#About" },
+  { name: "Privacy Policy", path: "/privacy-policy" },
+  { name: "Terms of Service", path: "/terms-of-service" },
 ];
 
 /**
@@ -245,14 +241,13 @@ const Footer = () => {
               </p>
               <ul className="space-y-3">
                 {menuItems.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      onClick={(e) => handleSmoothScroll(e, item.id)}
+                  <li key={item.path}>
+                    <Link
+                      to={item.path}
                       className="text-sm font-medium text-[#475569] transition-colors duration-200 hover:text-[#0B2239] focus-visible:outline-none focus-visible:underline"
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -288,12 +283,12 @@ const Footer = () => {
               <ul className="space-y-3">
                 {legalLinks.map((link) => (
                   <li key={link.name}>
-                    <a
-                      href={link.href}
+                    <Link
+                      to={link.path}
                       className="text-sm font-medium text-[#475569] transition-colors duration-200 hover:text-[#0B2239] focus-visible:outline-none focus-visible:underline"
                     >
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

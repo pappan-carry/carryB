@@ -9,6 +9,8 @@ const ROUTE_TITLES = {
   "/about": "About Us",
   "/contact": "Contact Us",
   "/why-choose-us": "Why Choose Us",
+  "/privacy-policy": "Privacy Policy",
+  "/terms-of-service": "Terms of Service",
 };
 
 const PageTitle = () => {
